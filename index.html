@@ -298,6 +298,70 @@
             font-weight: 600;
         }
 
+        /* ==== РЕКЛАМА ==== */
+        .ads-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 5%;
+        }
+
+        .ads-intro {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .ad-post {
+            background: var(--surface);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            margin: 0 auto 30px;
+            max-width: 900px;
+        }
+
+        .ad-post:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .ad-post img,
+        .ad-post video {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(20%) brightness(0.95);
+            transition: filter 0.4s ease, transform 0.6s ease;
+        }
+
+        .ad-post:hover img,
+        .ad-post:hover video {
+            filter: grayscale(0%) brightness(1.05);
+            transform: scale(1.04);
+        }
+
+        .ads-cta {
+            text-align: center;
+        }
+
+        .ads-cta .tg-btn {
+            margin-bottom: 10px;
+        }
+
+        .ads-contact {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+
         /* Галерея */
         .gallery-section {
             max-width: 1200px;
@@ -368,7 +432,7 @@
         /* Соцсети */
         .socials-section {
             text-align: center;
-            padding: 80px 5%;
+            padding: 80px 5% 100px;
         }
 
         .social-links {
@@ -411,68 +475,6 @@
             height: 28px;
             fill: currentColor;
             flex-shrink: 0;
-        }
-
-        /* ==== РЕКЛАМА ==== */
-        .ads-section {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 80px 5% 100px;
-        }
-
-        .ads-intro {
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            line-height: 1.7;
-            max-width: 700px;
-            margin: 0 auto 40px;
-        }
-
-        .ad-post {
-            background: var(--surface);
-            border: 1px solid var(--border-gold);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            margin-bottom: 40px;
-        }
-
-        .ad-post:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
-        }
-
-        .ad-post img,
-        .ad-post video {
-            width: 100%;
-            height: 360px;
-            object-fit: cover;
-            display: block;
-            filter: grayscale(20%) brightness(0.95);
-            transition: filter 0.4s ease, transform 0.6s ease;
-        }
-
-        .ad-post:hover img,
-        .ad-post:hover video {
-            filter: grayscale(0%) brightness(1.05);
-            transform: scale(1.04);
-        }
-
-        .ads-cta {
-            text-align: center;
-        }
-
-        .ads-cta .tg-btn {
-            margin-bottom: 10px;
-        }
-
-        .ads-contact {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-top: 8px;
         }
 
         /* Footer */
@@ -532,9 +534,9 @@
             }
             .hero-image img { max-width: 300px; }
             .about-text { padding: 26px; font-size: 1rem; }
-            .gallery-item img { height: 280px; }
             .ad-post img,
-            .ad-post video { height: 240px; }
+            .ad-post video { height: auto; max-height: 300px; }
+            .gallery-item img { height: 280px; }
             .tg-btn { width: 100%; max-width: 360px; }
         }
     </style>
@@ -589,6 +591,34 @@
                 <p>Я — Глеб, омский блогер. Веду личный блог, в котором рассказываю о своей жизни: учёбе, занятиях спортом и повседневных делах. Делюсь тем, что происходит со мной на самом деле, без прикрас и лишнего пафоса.</p>
                 <p>Я совмещаю учёбу, тренировки и работу над контентом — и стараюсь делать это последовательно. Мой блог отражает мой распорядок и мои интересы: то, чему я учусь, и то, чем занимаюсь вне учёбы.</p>
                 <p>Подписывайтесь на мой Telegram-канал — там самое интересное!</p>
+            </div>
+        </section>
+
+        <!-- Реклама -->
+        <section class="ads-section fade-in" aria-labelledby="ads-title">
+            <h2 class="section-title" id="ads-title">Реклама</h2>
+            <p class="ads-intro">
+                Размещаю рекламу в Telegram-канале и на сайте.
+                Форматы: пост, видео.
+            </p>
+
+            <div class="ad-post">
+                <img src="ads-photo1.jpg"
+                     width="800" height="360"
+                     loading="lazy"
+                     decoding="async">
+            </div>
+
+            <div class="ads-cta">
+                <a href="https://t.me/gleb6566"
+                   class="tg-btn"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Написать Глебу в Telegram по поводу рекламы">
+                    <svg aria-hidden="true" focusable="false"><use href="#icon-telegram"/></svg>
+                    <span>Написать в Telegram</span>
+                </a>
+                <p class="ads-contact">@gleb6566 — отвечу по условиям и срокам</p>
             </div>
         </section>
 
@@ -650,34 +680,6 @@
                     ВКонтакте
                 </a>
 
-            </div>
-        </section>
-
-        <!-- Реклама -->
-        <section class="ads-section fade-in" aria-labelledby="ads-title">
-            <h2 class="section-title" id="ads-title">Реклама</h2>
-            <p class="ads-intro">
-                Размещаю рекламу в Telegram-канале и на сайте.
-                Форматы: пост, видео.
-            </p>
-
-            <div class="ad-post">
-                <img src="ads-photo1.jpg"
-                     width="800" height="360"
-                     loading="lazy"
-                     decoding="async">
-            </div>
-
-            <div class="ads-cta">
-                <a href="https://t.me/gleb6566"
-                   class="tg-btn"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Написать Глебу в Telegram по поводу рекламы">
-                    <svg aria-hidden="true" focusable="false"><use href="#icon-telegram"/></svg>
-                    <span>Написать в Telegram</span>
-                </a>
-                <p class="ads-contact">@gleb6566 — отвечу по условиям и срокам</p>
             </div>
         </section>
     </main>
