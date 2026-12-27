@@ -365,6 +365,87 @@
             background: rgba(0,0,0,0.25);
         }
 
+        /* ==== РЕКЛАМА ==== */
+        .ads-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 5%;
+        }
+
+        .ads-intro {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .ads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+
+        .ads-item {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .ads-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .ads-item img,
+        .ads-item video {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(20%) brightness(0.95);
+            transition: filter 0.4s ease, transform 0.6s ease;
+        }
+
+        .ads-item:hover img,
+        .ads-item:hover video {
+            filter: grayscale(0%) brightness(1.05);
+            transform: scale(1.04);
+        }
+
+        .ads-caption {
+            padding: 14px 16px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-top: 1px solid var(--border-gold);
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .ads-cta {
+            text-align: center;
+        }
+
+        .ads-cta .tg-btn {
+            margin-bottom: 10px;
+        }
+
+        .ads-contact {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+
         /* Соцсети */
         .socials-section {
             text-align: center;
@@ -471,6 +552,8 @@
             .hero-image img { max-width: 300px; }
             .about-text { padding: 26px; font-size: 1rem; }
             .gallery-item img { height: 280px; }
+            .ads-item img,
+            .ads-item video { height: 200px; }
             .tg-btn { width: 100%; max-width: 360px; }
         }
     </style>
@@ -560,6 +643,55 @@
                     <div class="gallery-caption">Фото из Telegram-канала</div>
                 </div>
 
+            </div>
+        </section>
+
+        <!-- Реклама -->
+        <section class="ads-section fade-in" aria-labelledby="ads-title">
+            <h2 class="section-title" id="ads-title">Реклама</h2>
+            <p class="ads-intro">
+                Размещаю рекламу в Telegram-канале и на сайте.
+                Форматы: пост, сторис, обзор, интеграция.
+            </p>
+
+            <div class="ads-grid">
+                <div class="ads-item">
+                    <img src="ads-photo1.jpg"
+                         alt="Пример рекламного поста"
+                         width="400" height="220"
+                         loading="lazy"
+                         decoding="async">
+                    <div class="ads-caption">Формат: пост</div>
+                </div>
+
+                <div class="ads-item">
+                    <video controls preload="metadata" playsinline>
+                        <source src="ads-video1.mp4" type="video/mp4">
+                        Ваш браузер не поддерживает видео.
+                    </video>
+                    <div class="ads-caption">Формат: обзор</div>
+                </div>
+
+                <div class="ads-item">
+                    <img src="ads-photo2.jpg"
+                         alt="Пример интеграции"
+                         width="400" height="220"
+                         loading="lazy"
+                         decoding="async">
+                    <div class="ads-caption">Формат: интеграция</div>
+                </div>
+            </div>
+
+            <div class="ads-cta">
+                <a href="https://t.me/gleb6566"
+                   class="tg-btn"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Написать Глебу в Telegram по поводу рекламы">
+                    <svg aria-hidden="true" focusable="false"><use href="#icon-telegram"/></svg>
+                    <span>Написать в Telegram</span>
+                </a>
+                <p class="ads-contact">@gleb6566 — отвечу по условиям и срокам</p>
             </div>
         </section>
 
