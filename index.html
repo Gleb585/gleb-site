@@ -408,6 +408,7 @@
             width: 100%;
             height: 350px;
             object-fit: cover;
+            object-position: center 20%;
             filter: grayscale(35%) brightness(0.95);
             transition: filter 0.4s ease, transform 0.6s ease;
             display: block;
@@ -536,7 +537,12 @@
             .about-text { padding: 26px; font-size: 1rem; }
             .ad-post img,
             .ad-post video { height: auto; max-height: 300px; }
-            .gallery-item img { height: 280px; }
+            .gallery-item img {
+                height: auto;
+                aspect-ratio: 4 / 5;
+                object-fit: cover;
+                object-position: center 20%;
+            }
             .tg-btn { width: 100%; max-width: 360px; }
         }
     </style>
