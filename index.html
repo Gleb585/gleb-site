@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a1128">
+    <meta name="theme-color" content="#05070f">
 
     <title>Глеб Вне Кадра — блогер из Омска</title>
     <meta name="description" content="Личный блог Глеба (Глеб Вне Кадра). Жизнь в Омске: учёба, спорт, питбайки и повседневные дела без прикрас. Подписывайся на Telegram-канал!">
@@ -26,25 +26,29 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-    <!-- Fonts с display=swap -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --gold: #FFD700;
             --gold-hover: #FFE55C;
-            --bg-start: #0a1128;
+            --accent: #4f8cff;
+            --accent-2: #8b5cf6;
+            --bg-start: #05070f;
             --bg-end: #000000;
             --text-primary: #ffffff;
-            --text-secondary: #cccccc;
-            --text-muted: #999999;
-            --surface: rgba(255, 255, 255, 0.03);
-            --border-gold: rgba(255, 215, 0, 0.2);
+            --text-secondary: #cfd6e6;
+            --text-muted: #8a94a8;
+            --surface: rgba(255, 255, 255, 0.04);
+            --surface-strong: rgba(255, 255, 255, 0.07);
+            --border-gold: rgba(255, 215, 0, 0.22);
+            --border-soft: rgba(255, 255, 255, 0.10);
             --radius-sm: 10px;
-            --radius-md: 15px;
-            --radius-lg: 20px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
             --radius-pill: 50px;
         }
 
@@ -53,15 +57,72 @@
         html { scroll-behavior: smooth; }
 
         body {
-            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
-            background-attachment: fixed;
             color: var(--text-primary);
             font-family: 'Montserrat', sans-serif;
             width: 100%;
             overflow-x: clip;
             position: relative;
+            background: var(--bg-start);
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
+            min-height: 100vh;
+        }
+
+        /* ==== ФОН: анимированный градиент + сетка + шум ==== */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+            background:
+                radial-gradient(900px circle at 15% 10%, rgba(79, 140, 255, 0.18), transparent 60%),
+                radial-gradient(900px circle at 85% 20%, rgba(139, 92, 246, 0.16), transparent 60%),
+                radial-gradient(1000px circle at 50% 100%, rgba(255, 215, 0, 0.07), transparent 60%),
+                linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            animation: bgShift 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0%   { filter: hue-rotate(0deg) saturate(1); }
+            100% { filter: hue-rotate(18deg) saturate(1.15); }
+        }
+
+        /* Сетка */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.9), transparent 75%);
+            -webkit-mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,0.9), transparent 75%);
+        }
+
+        /* Шум */
+        .bg-noise {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+        }
+
+        /* Свечение за курсором */
+        .cursor-glow {
+            position: fixed;
+            top: 0; left: 0;
+            width: 520px; height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(79,140,255,0.16), transparent 60%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+            mix-blend-mode: screen;
         }
 
         /* Скрытые SVG-символы */
@@ -72,19 +133,7 @@
             overflow: hidden;
         }
 
-        .glow {
-            position: absolute;
-            background-color: var(--gold);
-            filter: blur(150px);
-            opacity: 0.15;
-            border-radius: 50%;
-            z-index: -1;
-            pointer-events: none;
-        }
-        .glow-1 { width: 400px; height: 400px; top: -100px; left: -100px; }
-        .glow-2 { width: 300px; height: 300px; bottom: 20%; right: -100px; }
-
-        /* Hero */
+        /* ==== HERO ==== */
         .hero {
             display: flex;
             align-items: center;
@@ -92,7 +141,7 @@
             max-width: 1200px;
             margin: 0 auto;
             min-height: 100vh;
-            min-height: 100dvh; /* mobile-friendly */
+            min-height: 100dvh;
             padding: 40px 5%;
             gap: 50px;
         }
@@ -101,53 +150,78 @@
 
         .name-title {
             font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(3.5rem, 10vw, 6.5rem);
+            font-size: clamp(3.5rem, 10vw, 6.8rem);
             line-height: 0.9;
-            color: var(--gold);
             text-transform: uppercase;
             letter-spacing: 2px;
             margin-bottom: 10px;
-            text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+            background: linear-gradient(120deg, #ffffff 0%, #FFD700 45%, #FFE55C 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.55));
         }
 
         .subtitle {
             font-family: 'Bebas Neue', sans-serif;
             font-size: clamp(1.5rem, 4vw, 2.5rem);
             color: var(--text-primary);
-            margin-bottom: 30px;
+            margin-bottom: 32px;
             letter-spacing: 1px;
         }
 
+        /* Кнопка Telegram — градиентная pill с бликом */
         .tg-btn {
+            position: relative;
             display: inline-flex;
             align-items: center;
-            background-color: var(--gold);
-            color: #000;
+            justify-content: center;
+            gap: 12px;
+            color: #fff;
             text-decoration: none;
-            padding: 18px 40px;
-            font-size: 1.1rem;
+            padding: 16px 34px;
+            font-size: 1.05rem;
             font-weight: 700;
-            border-radius: var(--radius-sm);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+            border-radius: var(--radius-pill);
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            box-shadow: 0 10px 30px rgba(79, 140, 255, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
             will-change: transform;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            overflow: hidden;
         }
+        .tg-btn::before {
+            content: "";
+            position: absolute;
+            top: 0; left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+        }
+        .tg-btn:hover::before { left: 130%; }
         .tg-btn:hover {
             transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.5);
-            background-color: var(--gold-hover);
+            box-shadow: 0 18px 46px rgba(79, 140, 255, 0.55);
+            filter: brightness(1.08);
         }
+        .tg-btn:active { transform: translateY(-1px) scale(1.0); }
         .tg-btn:focus-visible {
             outline: 3px solid #fff;
             outline-offset: 3px;
         }
         .tg-btn svg {
-            width: 28px;
-            height: 28px;
-            margin-right: 15px;
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
             flex-shrink: 0;
+            position: relative;
+            z-index: 1;
         }
+        .tg-btn span { position: relative; z-index: 1; }
 
         .hero-image { flex: 1; display: flex; justify-content: center; }
         .hero-image img {
@@ -155,24 +229,38 @@
             max-width: 450px;
             height: auto;
             border-radius: var(--radius-lg);
-            box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
-            border: 2px solid rgba(255, 215, 0, 0.5);
+            box-shadow:
+                0 0 50px rgba(79, 140, 255, 0.18),
+                0 0 90px rgba(139, 92, 246, 0.12),
+                0 30px 80px rgba(0, 0, 0, 0.55);
+            border: 2px solid rgba(255, 255, 255, 0.12);
             aspect-ratio: 4 / 5;
             object-fit: cover;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        .hero-image img:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow:
+                0 0 60px rgba(79, 140, 255, 0.28),
+                0 0 110px rgba(139, 92, 246, 0.18),
+                0 40px 100px rgba(0, 0, 0, 0.6);
         }
 
-        /* Секции */
+        /* ==== СЕКЦИИ ==== */
         .section-title {
             font-family: 'Bebas Neue', sans-serif;
             font-size: clamp(2.2rem, 6vw, 3.5rem);
-            color: var(--gold);
             text-align: center;
             margin-bottom: 40px;
             text-transform: uppercase;
             letter-spacing: 2px;
+            background: linear-gradient(120deg, #ffffff 0%, #FFD700 60%, #FFE55C 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        /* Обо мне */
+        /* Обо мне — стеклянная карточка */
         .about-section {
             max-width: 900px;
             margin: 0 auto;
@@ -180,13 +268,27 @@
         }
 
         .about-text {
+            position: relative;
             font-size: 1.15rem;
             line-height: 1.8;
             color: var(--text-secondary);
             background: var(--surface);
-            padding: 40px;
+            padding: 42px;
             border-radius: var(--radius-lg);
             border: 1px solid var(--border-gold);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+        /* Блик по верхней кромке */
+        .about-text::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 10%;
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.6), transparent);
         }
 
         .about-text p { margin-bottom: 20px; }
@@ -206,31 +308,49 @@
         .grid-gallery {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-            gap: 20px;
+            gap: 22px;
         }
 
         .gallery-item {
+            position: relative;
             display: flex;
             flex-direction: column;
             background: var(--surface);
             border-radius: var(--radius-md);
-            transition: transform 0.3s ease;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
             overflow: hidden;
+            border: 1px solid var(--border-soft);
         }
 
-        .gallery-item:hover { transform: translateY(-5px); }
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-md);
+            pointer-events: none;
+            box-shadow: inset 0 0 0 1px rgba(255,215,0,0);
+            transition: box-shadow 0.35s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+        }
+        .gallery-item:hover::after {
+            box-shadow: inset 0 0 0 1px rgba(255,215,0,0.45);
+        }
 
         .gallery-item img {
             width: 100%;
             height: 350px;
             object-fit: cover;
-            filter: grayscale(30%);
-            transition: filter 0.3s ease, transform 0.5s ease;
+            filter: grayscale(35%) brightness(0.95);
+            transition: filter 0.4s ease, transform 0.6s ease;
             display: block;
         }
         .gallery-item:hover img {
-            filter: grayscale(0%);
-            transform: scale(1.03);
+            filter: grayscale(0%) brightness(1.05);
+            transform: scale(1.05);
         }
 
         .gallery-caption {
@@ -239,10 +359,10 @@
             font-size: 0.9rem;
             font-weight: 600;
             color: var(--gold);
-            border: 1px solid var(--border-gold);
-            border-top: none;
+            border-top: 1px solid var(--border-gold);
             text-transform: uppercase;
             letter-spacing: 1px;
+            background: rgba(0,0,0,0.25);
         }
 
         /* Соцсети */
@@ -268,15 +388,18 @@
             padding: 15px 30px;
             border-radius: var(--radius-pill);
             font-weight: 600;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         .social-btn:hover {
-            background: var(--gold);
-            color: #000;
-            border-color: var(--gold);
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            border-color: transparent;
             transform: translateY(-3px);
+            box-shadow: 0 14px 34px rgba(79, 140, 255, 0.45);
         }
         .social-btn:focus-visible {
             outline: 3px solid #fff;
@@ -333,6 +456,8 @@
                 transition-duration: 0.01ms !important;
             }
             .fade-in { opacity: 1; transform: none; }
+            .bg-layer { animation: none; }
+            .cursor-glow { display: none; }
         }
 
         /* Адаптив */
@@ -344,12 +469,19 @@
                 min-height: auto;
             }
             .hero-image img { max-width: 300px; }
-            .about-text { padding: 25px; font-size: 1rem; }
+            .about-text { padding: 26px; font-size: 1rem; }
             .gallery-item img { height: 280px; }
+            .tg-btn { width: 100%; max-width: 360px; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Фоновые слои -->
+    <div class="bg-layer" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-noise" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
     <!-- SVG-спрайт -->
     <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -357,12 +489,9 @@
             <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM15.64 8.8L13.76 17.68C13.62 18.32 13.24 18.48 12.7 18.2L9.92 16.14L8.58 17.44C8.44 17.58 8.32 17.7 8.04 17.7L8.24 14.9L14.56 9.2C14.84 8.96 14.5 8.82 14.14 9.06L6.32 13.98L3.58 13.12C2.98 12.94 2.96 12.54 3.72 12.24L15.02 7.88C15.52 7.7 15.96 8 15.64 8.8Z"/>
         </symbol>
         <symbol id="icon-vk" viewBox="0 0 24 24">
-            <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.814-.18-1.826-.18-2.812-.18-2.684 0-3.128.462-3.128 1.19 0 1.83 2.25 2.195 2.25 6.84 0 1.562-1.015 3.417-2.235 3.417-1.262 0-1.588-1.099-3.427-4.217-.864-1.464-1.163-1.505-2.037-1.505h-3.887c-1.245 0-1.502.626-1.502 1.19 0 1.72 4.99 10.01 11.308 10.01h2.847z"/>
+            <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.818.605.422 1.064.33 1.064.33l2.137-.03s1.117-.071.587-.964c-.043-.073-.308-.661-1.588-1.87-1.34-1.264-1.16-1.083.453-3.32.983-1.36 1.376-2.19 1.253-2.545-.117-.34-1.15-.25-1.15-.25l-2.407.015s-.178-.025-.31.056c-.13.079-.212.262-.212.262s-.382 1.03-.89 1.907c-1.07 1.85-1.499 1.948-1.674 1.832-.407-.267-.305-1.075-.305-1.648 0-1.794.267-2.543-.52-2.736-.255-.064-.442-.106-1.093-.113-.836-.009-1.544.003-1.945.203-.267.133-.473.43-.348.447 0 0 .57.093.623.348.085.33.057 1.07.057 1.07s.19 2.115-.447 2.377c-.438.18-1.04-.187-2.33-1.87-.662-.985-1.162-2.075-1.162-2.075s-.096-.242-.268-.372c-.208-.158-.5-.208-.5-.208l-2.286.015s-.343.01-.469.16c-.112.134-.009.41-.009.41s1.79 4.258 3.817 6.403c1.858 1.967 3.968 1.838 3.968 1.838h.955z"/>
         </symbol>
     </svg>
-
-    <div class="glow glow-1" aria-hidden="true"></div>
-    <div class="glow glow-2" aria-hidden="true"></div>
 
     <main>
         <!-- Hero -->
@@ -376,7 +505,7 @@
                    rel="noopener noreferrer"
                    aria-label="Подписаться на Telegram-канал Глеба Вне Кадра">
                     <svg aria-hidden="true" focusable="false"><use href="#icon-telegram"/></svg>
-                    Подписаться в Telegram
+                    <span>Подписаться в Telegram</span>
                 </a>
             </div>
             <div class="hero-image">
@@ -482,6 +611,38 @@
             document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
         } else {
             document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+        }
+
+        // Свечение за курсором (только для мыши и без reduced-motion)
+        if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
+            const glow = document.getElementById('cursorGlow');
+            let rafId = null;
+            let targetX = window.innerWidth / 2;
+            let targetY = window.innerHeight / 2;
+            let currentX = targetX;
+            let currentY = targetY;
+
+            window.addEventListener('mousemove', (e) => {
+                targetX = e.clientX;
+                targetY = e.clientY;
+                glow.style.opacity = '1';
+                if (!rafId) rafId = requestAnimationFrame(animate);
+            });
+
+            window.addEventListener('mouseleave', () => {
+                glow.style.opacity = '0';
+            });
+
+            function animate() {
+                currentX += (targetX - currentX) * 0.12;
+                currentY += (targetY - currentY) * 0.12;
+                glow.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
+                if (Math.abs(targetX - currentX) > 0.5 || Math.abs(targetY - currentY) > 0.5) {
+                    rafId = requestAnimationFrame(animate);
+                } else {
+                    rafId = null;
+                }
+            }
         }
     </script>
 </body>
